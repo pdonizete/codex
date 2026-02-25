@@ -38,7 +38,7 @@ use std::time::Duration;
 use std::time::Instant;
 
 use crate::app_event::BidiAudioDeviceKind;
-#[cfg(not(target_os = "linux"))]
+#[cfg(all(not(target_os = "linux"), feature = "voice-input"))]
 use crate::audio_device::list_bidi_audio_device_names;
 use crate::bottom_pane::StatusLineItem;
 use crate::bottom_pane::StatusLineSetupView;
@@ -5327,7 +5327,7 @@ impl ChatWidget {
     }
 
     pub(crate) fn open_bidi_audio_device_selection(&mut self, kind: BidiAudioDeviceKind) {
-        #[cfg(not(target_os = "linux"))]
+        #[cfg(all(not(target_os = "linux"), feature = "voice-input"))]
         {
             match list_bidi_audio_device_names(kind) {
                 Ok(device_names) => {
@@ -5341,7 +5341,7 @@ impl ChatWidget {
                 }
             }
         }
-        #[cfg(target_os = "linux")]
+        #[cfg(any(target_os = "linux", not(feature = "voice-input")))]
         {
             let _ = kind;
         }
