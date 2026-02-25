@@ -5347,6 +5347,7 @@ impl ChatWidget {
         }
     }
 
+    #[cfg(all(not(target_os = "linux"), feature = "voice-input"))]
     fn open_bidi_audio_device_selection_with_names(
         &mut self,
         kind: BidiAudioDeviceKind,
